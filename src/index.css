@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   VIP Concierge Medicine — Design System
+   Colors: Navy Blue, Pure White, Platinum Accents
+   Tone: Elite, Exclusive, Trustworthy, Private
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* --- Core Palette --- */
+    --background: 0 0% 100%;
+    --foreground: 220 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 12%;
+
+    /* Navy Blue - Primary */
+    --primary: 220 50% 14%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Platinum / Light Gray - Secondary */
+    --secondary: 220 10% 95%;
+    --secondary-foreground: 220 30% 12%;
+
+    /* Muted tones */
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 10% 46%;
+
+    /* Platinum accent */
+    --accent: 220 8% 88%;
+    --accent-foreground: 220 30% 12%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 220 50% 14%;
+
+    --radius: 0.25rem;
+
+    /* --- Custom tokens --- */
+    --navy: 220 50% 14%;
+    --navy-light: 220 40% 22%;
+    --navy-dark: 220 55% 8%;
+    --platinum: 220 8% 88%;
+    --platinum-light: 220 10% 95%;
+    --gold: 42 60% 52%;
+    --gold-light: 42 50% 72%;
+
+    /* Typography */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+
+    /* Shadows */
+    --shadow-elegant: 0 4px 24px -4px hsla(220, 50%, 14%, 0.08);
+    --shadow-card: 0 1px 3px hsla(220, 50%, 14%, 0.06), 0 8px 32px -8px hsla(220, 50%, 14%, 0.1);
+    --shadow-elevated: 0 20px 60px -15px hsla(220, 50%, 14%, 0.15);
+
+    /* Sidebar (unused but required) */
+    --sidebar-background: 220 50% 14%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 220 50% 14%;
+    --sidebar-accent: 220 40% 22%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 220 40% 22%;
+    --sidebar-ring: 42 60% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* ============================================================
+   Scroll Reveal Animation System
+   ============================================================ */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* Divider line */
+  .divider-gold {
+    width: 60px;
+    height: 2px;
+    background: hsl(var(--gold));
+  }
+
+  /* Section padding */
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+}
